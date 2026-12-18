@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="admin-panel">
+  <div class="admin-toolbar">
+    <div>
+      <h1 class="section-title">Parinaya Jewels &mdash; Admin Jewellery Dashboard</h1>
+      <p class="admin-subtitle">
+        Managing <strong>{{ items | length }}</strong> product{{ '' if items | length == 1 else 's' }}
+        in <strong>{{ storage_mode | upper }}</strong> mode.
+      </p>
+    </div>
+
+    <div class="admin-toolbar-actions">
+      <a class="btn-primary" href="{{ url_for('admin.add') }}">+ Add Jewellery</a>
+
+      <a class="btn-primary" href="{{ url_for('admin.orders') }}">Manage Orders</a>
+
+      <form method="post" action="{{ url_for('admin.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn-secondary">Log Out</button>
+      </form>
+    </div>
+  </div>
+
+  <form class="filter-form" method="get" action="{{ url_for('admin.dashboard') }}">
+    <div class="filter-field filter-field-grow">
+      <label for="admin-q">Search products</label>
+      <input type="search" id="admin-q" name="q" value="{{ query }}" placeholder="Filter by name or description...">
+    </div>
+
+    <div class="filter-field">
+      <label for="admin-cat">Category</label>
+      <select id="admin-cat" name="category" data-auto-submit="true">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if selected_category == c else '' }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn-primary">Filter</button>
+      {% if query or selected_category %}
+        <a class="btn-secondary" href="{{ url_for('admin.dashboard') }}">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  {% if items %}
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Image</th>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for item in items %}
+            <tr>
+              <td>
+                <img class="admin-thumb" src="{{ item_image(item) }}" alt="{{ item.name }}">
+              </td>
+
+              <td>
+                <strong>{{ item.name }}</strong>
+
+                {% if item.featured %}
+                  <span class="badge-featured">Featured</span>
+                {% endif %}
+
+                {% if item.description %}
+                  <div class="admin-desc-preview">{{ item.description }}</div>
+                {% endif %}
+              </td>
+
+              <td>{{ item.category }}</td>
+              <td class="price-cell">{{ item.price | format_inr }}</td>
+
+              <td>
+                <div class="row-actions">
+                  <a class="btn-small btn-edit"
+                     href="{{ url_for('admin.edit', item_id=item.id) }}">Edit</a>
+
+                  <form method="post"
+                        action="{{ url_for('admin.remove', item_id=item.id) }}"
+                        class="delete-confirm-form"
+                        data-item-name="{{ item.name }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn-small btn-danger">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  {% else %}
+    <div class="empty-note admin-empty">
+      <p>No jewellery products found.</p>
+      <p>
+        <a class="btn-primary" href="{{ url_for('admin.add') }}">
+          + Add Your First Jewellery Item
+        </a>
+      </p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

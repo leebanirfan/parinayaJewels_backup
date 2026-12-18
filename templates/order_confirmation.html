@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Order Confirmed | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-heading">
+        <h1>🎉 Order Placed Successfully!</h1>
+        <p>Thank you for shopping with Parinaya Jewels.</p>
+    </div>
+
+    <div class="cart-summary">
+        <h2>Order Details</h2>
+
+        <p>
+            Order ID:
+            <strong>{{ order["order_id"] }}</strong>
+        </p>
+
+        <p>
+            Customer Name:
+            <strong>{{ order["customer_name"] }}</strong>
+        </p>
+
+        <p>
+            Mobile:
+            <strong>{{ order["mobile"] }}</strong>
+        </p>
+
+        <p>
+            Delivery Address:
+            <strong>{{ order["address"] }}</strong>
+        </p>
+
+        <p>
+            Order Status:
+            <strong>{{ order["status"] }}</strong>
+        </p>
+
+        <hr>
+
+        <h3>Ordered Jewellery</h3>
+
+        {% for item in order["items"] %}
+            <p>
+                {{ item["name"] }} × {{ item["quantity"] }}
+                <strong>
+                    {{ item["item_total"] | format_inr }}
+                </strong>
+            </p>
+        {% endfor %}
+
+        <hr>
+
+        <h3>
+            Total: {{ order["total"] | format_inr }}
+        </h3>
+
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+            Continue Shopping
+        </a>
+    </div>
+</section>
+{% endblock %}

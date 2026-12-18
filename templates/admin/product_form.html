@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Jewellery' if is_edit else 'Add Jewellery' }} | Parinaya Jewels Admin{% endblock %}
+
+{% block content %}
+<section class="admin-panel admin-form-box">
+  <div class="section-head">
+    <h1 class="section-title">{{ 'Edit Jewellery Product' if is_edit else 'Add New Jewellery Product' }}</h1>
+    <a class="reset-link" href="{{ url_for('admin.dashboard') }}">&larr; Back to Dashboard</a>
+  </div>
+
+  <form method="post" class="admin-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="filter-field">
+      <label for="name">Product Name</label>
+      <input type="text" id="name" name="name" required
+             placeholder="e.g. Kemp Temple Lakshmi Haram"
+             value="{{ item.name if item else '' }}">
+    </div>
+
+    <div class="form-row-two">
+      <div class="filter-field">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="" disabled {{ 'selected' if not item or not item.category else '' }}>Select a category</option>
+          {% for c in categories %}
+            <option value="{{ c }}" {{ 'selected' if item and item.category == c else '' }}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="price">Price (INR &#8377;)</label>
+        <input type="number" id="price" name="price" min="0" step="1" required
+               placeholder="e.g. 125000"
+               value="{{ item.price if item else '' }}">
+      </div>
+    </div>
+
+    <div class="filter-field">
+      <label for="image">Image Filename or URL</label>
+      <input type="text" id="image" name="image"
+             placeholder="e.g. necklace.svg or https://example.com/photo.jpg"
+             value="{{ item.image if item else '' }}">
+      <div class="image-presets" aria-label="Built-in category icons">
+        <span>Quick pick built-in SVG:</span>
+        {% for fname, label in [
+          ('necklace.svg', 'Necklace'),
+          ('earrings.svg', 'Earrings'),
+          ('bangles.svg', 'Bangles'),
+          ('rings.svg', 'Ring'),
+          ('maang_tikka.svg', 'Maang Tikka'),
+          ('waist_belt.svg', 'Waist Belt')
+        ] %}
+          <button type="button" class="preset-chip" data-image-preset="{{ fname }}">{{ label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="filter-field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4"
+                placeholder="Describe craftsmanship, gold purity, and stones...">{{ item.description if item else '' }}</textarea>
+    </div>
+
+    <label class="checkbox-row">
+      <input type="checkbox" name="featured" value="true"
+             {{ 'checked' if item and item.featured in (True, 'true', 'True', 'on', '1') else '' }}>
+      <span>Show on Homepage under <strong>Featured Bridal Jewellery</strong></span>
+    </label>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn-primary">
+        {{ 'Save Changes' if is_edit else 'Add Jewellery' }}
+      </button>
+      <a class="btn-secondary" href="{{ url_for('admin.dashboard') }}">Cancel</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

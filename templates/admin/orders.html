@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Orders | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-heading">
+        <h1>Customer Orders</h1>
+        <p>View and manage customer jewellery orders.</p>
+        <a href="{{ url_for('admin.dashboard') }}">Back to Admin Dashboard</a>
+    </div>
+
+    {% if orders %}
+        {% for order in orders %}
+        <div class="cart-item">
+            <h2>Order #{{ order["order_id"] }}</h2>
+
+            <p><strong>Customer:</strong> {{ order.get("customer_name", "N/A") }}</p>
+            <p><strong>Mobile:</strong> {{ order.get("mobile", "N/A") }}</p>
+            <p><strong>Address:</strong> {{ order.get("address", "N/A") }}</p>
+            <p><strong>Date:</strong> {{ order.get("created_at", "N/A") }}</p>
+            <p><strong>Total:</strong> {{ order.get("total", 0) | format_inr }}</p>
+            <p><strong>Current Status:</strong> {{ order.get("status", "Pending") }}</p>
+
+            <h3>Ordered Items</h3>
+            {% for item in order.get("items", []) %}
+                <p>
+                    {{ item.get("name", "Jewellery") }}
+                    — Quantity: {{ item.get("quantity", 0) }}
+                </p>
+            {% endfor %}
+
+            <form method="POST"
+                  action="{{ url_for('admin.update_status', order_id=order['order_id']) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <label>Update Order Status</label>
+                <select name="status" required>
+                    {% for status in ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"] %}
+                    <option value="{{ status }}"
+                        {% if order.get("status", "Pending") == status %}selected{% endif %}>
+                        {{ status }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Update Status</button>
+            </form>
+        </div>
+        <hr>
+        {% endfor %}
+    {% else %}
+        <p>No orders found yet.</p>
+    {% endif %}
+</section>
+{% endblock %}

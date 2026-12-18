@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-heading">
+        <h1>My Shopping Cart</h1>
+        <p>Review your selected wedding jewellery.</p>
+    </div>
+
+    {% if cart_items %}
+        <form action="{{ url_for('main.update_cart') }}" method="POST">
+            <div class="cart-items">
+                {% for item in cart_items %}
+                    <article class="product-card cart-item">
+                        <div class="product-image">
+                            <img src="{{ item.image }}" alt="{{ item.name }}">
+                        </div>
+
+                        <div class="product-body">
+                            <span class="product-category">
+                                {{ item.category }}
+                            </span>
+
+                            <h3 class="product-name">
+                                {{ item.name }}
+                            </h3>
+
+                            <p class="product-price">
+                                {{ item.price | format_inr }}
+                            </p>
+
+                            <label for="quantity_{{ item.id }}">
+                                Quantity
+                            </label>
+
+                            <input
+                                type="number"
+                                id="quantity_{{ item.id }}"
+                                name="quantity_{{ item.id }}"
+                                value="{{ item.quantity }}"
+                                min="0"
+                                max="99"
+                                required
+                            >
+
+                            <p>
+                                Item Total:
+                                <strong>
+                                    {{ item.item_total | format_inr }}
+                                </strong>
+                            </p>
+
+                            <button
+                                type="submit"
+                                class="btn btn-secondary"
+                                formaction="{{ url_for('main.remove_from_cart', item_id=item.id) }}"
+                                formmethod="POST"
+                                formnovalidate
+                            >
+                                Remove
+                            </button>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="cart-summary">
+                <h2>Order Summary</h2>
+
+                <p>
+                    Subtotal:
+                    <strong>{{ subtotal | format_inr }}</strong>
+                </p>
+
+                <p>
+                    Total:
+                    <strong>{{ total | format_inr }}</strong>
+                </p>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Cart
+                </button>
+
+                <a href="{{ url_for('main.home') }}" class="btn btn-secondary">
+                    Continue Shopping
+                </a>
+
+                <a href="{{ url_for('main.checkout') }}" class="btn btn-primary">
+                    Proceed to Checkout
+                </a>
+            </div>
+        </form>
+
+    {% else %}
+        <div class="empty-cart">
+            <h2>Your cart is empty!</h2>
+            <p>You haven't added any jewellery yet.</p>
+
+            <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+                Explore Jewellery
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

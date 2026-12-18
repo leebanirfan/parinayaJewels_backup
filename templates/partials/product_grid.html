@@ -1,0 +1,67 @@
+{# Reusable product card grid #}
+
+<div class="product-grid">
+  {% for item in items %}
+    <article class="product-card">
+
+      <div class="product-image">
+        <img src="{{ item_image(item) }}" alt="{{ item.name }}">
+      </div>
+
+      <div class="product-body">
+
+        <span class="product-category">
+          {{ item.category }}
+        </span>
+
+        <h3 class="product-name">
+          {{ item.name }}
+        </h3>
+
+        <p class="product-price">
+          {{ item.price | format_inr }}
+        </p>
+
+        {% if item.description %}
+          <p class="product-desc">
+            {{ item.description }}
+          </p>
+        {% endif %}
+
+        {# Stock availability #}
+        {% set stock = item.stock | default(0) | int %}
+
+        {% if stock <= 0 %}
+          <p class="stock-status out-of-stock">
+            Out of Stock
+          </p>
+        {% elif stock <= 3 %}
+          <p class="stock-status low-stock">
+            Only {{ stock }} left!
+          </p>
+        {% else %}
+          <p class="stock-status in-stock">
+            In Stock
+          </p>
+        {% endif %}
+
+        {# Add to Cart #}
+        {% if stock > 0 %}
+          <form
+            action="{{ url_for('main.add_to_cart', item_id=item.id) }}"
+            method="POST"
+          >
+            <button type="submit" class="btn btn-primary">
+              <span>🛒 Add to Cart</span>
+            </button>
+          </form>
+        {% else %}
+          <button type="button" class="btn btn-primary" disabled>
+            Out of Stock
+          </button>
+        {% endif %}
+
+      </div>
+    </article>
+  {% endfor %}
+</div>

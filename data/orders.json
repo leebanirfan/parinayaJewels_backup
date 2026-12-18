@@ -1,0 +1,86 @@
+[
+  {
+    "customer_name": "leeban",
+    "mobile": "7780109309",
+    "address": "narpala anantapur",
+    "items": [
+      {
+        "product_id": "nk-002",
+        "name": "Kasu Mala Coin Necklace",
+        "category": "Necklaces",
+        "price": 96000.0,
+        "quantity": 1,
+        "item_total": 96000.0,
+        "image": "products/indian-bridal-necklace.jpg"
+      }
+    ],
+    "subtotal": 96000.0,
+    "total": 96000.0,
+    "status": "Pending",
+    "order_id": "PJ-D17108ECD3",
+    "created_at": "2026-12-18T03:36:13Z"
+  },
+  {
+    "customer_name": "Leeban Irfan",
+    "mobile": "7780106898",
+    "address": "narpala hyfdd",
+    "items": [
+      {
+        "product_id": "nk-001",
+        "name": "Temple Lakshmi Haram",
+        "category": "Necklaces",
+        "price": 185000.0,
+        "quantity": 1,
+        "item_total": 185000.0,
+        "image": "products/bridal-nethi-tikka.jpg"
+      }
+    ],
+    "subtotal": 185000.0,
+    "total": 185000.0,
+    "status": "Pending",
+    "order_id": "PJ-9AB38640EA",
+    "created_at": "2026-12-18T03:38:06Z"
+  },
+  {
+    "customer_name": "Leeban Irfan",
+    "mobile": "1234567890",
+    "address": "narpala\r\nhydd",
+    "items": [
+      {
+        "product_id": "nk-001",
+        "name": "Temple Lakshmi Haram",
+        "category": "Necklaces",
+        "price": 185000.0,
+        "quantity": 1,
+        "item_total": 185000.0,
+        "image": "products/bridal-nethi-tikka.jpg"
+      }
+    ],
+    "subtotal": 185000.0,
+    "total": 185000.0,
+    "status": "Pending",
+    "order_id": "PJ-762512DB58",
+    "created_at": "2026-12-18T03:41:49Z"
+  },
+  {
+    "customer_name": "Leeban Irfan",
+    "mobile": "1234567890",
+    "address": "narpala \r\nanantapur",
+    "items": [
+      {
+        "product_id": "nk-002",
+        "name": "Kasu Mala Coin Necklace",
+        "category": "Necklaces",
+        "price": 96000.0,
+        "quantity": 1,
+        "item_total": 96000.0,
+        "image": "products/indian-bridal-necklace.jpg"
+      }
+    ],
+    "subtotal": 96000.0,
+    "total": 96000.0,
+    "status": "Pending",
+    "order_id": "PJ-9DADA883A8",
+    "created_at": "2026-12-18T03:44:35Z"
+  }
+]

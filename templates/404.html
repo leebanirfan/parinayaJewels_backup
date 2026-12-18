@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="empty-note">
+  <h1 class="section-title">Page Not Found</h1>
+  <p>Sorry, we could not find the page you requested.</p>
+  <p><a class="hero-btn" href="{{ url_for('main.home') }}">Return to Homepage</a></p>
+</section>
+{% endblock %}

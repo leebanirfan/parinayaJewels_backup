@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Home | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="hero">
+  <div class="hero-ornament" aria-hidden="true">&#10022; &#10048; &#10022;</div>
+  <p class="hero-kicker">Parinaya Jewels &middot; Muhurtham &amp; Temple Heritage</p>
+  <h1>Traditional South Indian Wedding Jewellery</h1>
+  <p class="hero-copy">
+    Welcome to Parinaya Jewels &mdash; handcrafted 22k antique temple harams, bridal jhumkas,
+    carved kadas, vanki rings, nethichutti maang tikkas, and oddiyanam waist belts for the sacred wedding day.
+  </p>
+  <div class="hero-actions">
+    <a class="hero-btn" href="#collection">Explore Featured Pieces</a>
+    <a class="hero-btn hero-btn-outline" href="{{ url_for('main.search') }}">Search &amp; Filter Catalogue</a>
+  </div>
+</section>
+
+<!-- 6 Jewellery Categories -->
+<section class="section" aria-labelledby="categories-heading">
+  <div class="section-head">
+    <h2 id="categories-heading" class="section-title">Shop by Bridal Category</h2>
+    <a class="reset-link" href="{{ url_for('main.search') }}">View All Categories &rarr;</a>
+  </div>
+
+  <div class="category-grid">
+    {% for cat in category_cards %}
+      <a class="category-card {{ 'is-selected' if selected_category == cat.name else '' }}"
+         href="{{ url_for('main.category_view', name=cat.name) }}">
+        <div class="category-icon">
+          <img src="{{ url_for('static', filename='images/' + cat.image) }}" alt="{{ cat.name }}">
+        </div>
+        <h3>{{ cat.name }}</h3>
+        <span class="category-count">{{ cat.count }} piece{{ '' if cat.count == 1 else 's' }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Featured Jewellery Showcase -->
+<section id="collection" class="section" aria-labelledby="collection-heading">
+  <div class="section-head">
+    <h2 id="collection-heading" class="section-title">
+      {% if selected_category %}
+        {{ selected_category }} Collection
+      {% else %}
+        Featured Bridal Jewellery
+      {% endif %}
+    </h2>
+    <span class="item-total">{{ items | length }} item{{ '' if items | length == 1 else 's' }}</span>
+  </div>
+
+  {% if items %}
+    {% include "partials/product_grid.html" %}
+  {% else %}
+    <div class="empty-note">
+      <p>No jewellery items found in this section yet.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ category }} | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="filter-panel">
+  <div class="section-head">
+    <h1 class="section-title">{{ category }}</h1>
+    <span class="item-total">{{ items | length }} piece{{ '' if items | length == 1 else 's' }}</span>
+  </div>
+
+  <!-- Quick category switcher pills -->
+  <div class="filter-pills" aria-label="Switch category">
+    <a class="pill" href="{{ url_for('main.search') }}">All Categories</a>
+    {% for c in categories %}
+      <a class="pill {{ 'active' if c == category else '' }}"
+         href="{{ url_for('main.category_view', name=c) }}">{{ c }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="filter-controls">
+    <!-- Search inside this category -->
+    <form class="filter-form filter-field-grow" action="{{ url_for('main.search') }}" method="get">
+      <input type="hidden" name="category" value="{{ category }}">
+      <div class="filter-field filter-field-grow">
+        <label for="cat-search">Search inside {{ category }}</label>
+        <input type="search" id="cat-search" name="q" placeholder="e.g. Lakshmi, pearl, kemp...">
+      </div>
+      <div class="filter-actions">
+        <button type="submit" class="btn-primary">Search</button>
+      </div>
+    </form>
+
+    <!-- Sort within this category -->
+    <form class="filter-form" action="{{ url_for('main.category_view', name=category) }}" method="get">
+      <div class="filter-field">
+        <label for="cat-sort">Sort by price</label>
+        <select id="cat-sort" name="sort" data-auto-submit="true">
+          <option value="" {{ 'selected' if not sort else '' }}>Default Order</option>
+          <option value="price_asc" {{ 'selected' if sort == 'price_asc' else '' }}>Price: Low to High</option>
+          <option value="price_desc" {{ 'selected' if sort == 'price_desc' else '' }}>Price: High to Low</option>
+        </select>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  {% if items %}
+    {% include "partials/product_grid.html" %}
+  {% else %}
+    <div class="empty-note">
+      <p>No jewellery items in {{ category }} yet.</p>
+      <p><a class="reset-link" href="{{ url_for('main.search') }}">Browse all categories</a></p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

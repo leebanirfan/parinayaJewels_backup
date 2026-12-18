@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+  templates/base.html - Shared layout for every page on the site.
+
+  Beginner note:
+  Includes the site header, live search bar, category navigation links,
+  shopping cart link, and footer.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Parinaya Jewels &middot; South Indian Wedding Jewellery{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('main.home') }}">
+        <span class="brand-title">Parinaya Jewels</span>
+        <span class="brand-sub">South Indian Wedding Jewellery</span>
+      </a>
+
+      <!-- Search Bar with live JavaScript suggestions -->
+      <form class="header-search" action="{{ url_for('main.search') }}" method="get" role="search">
+        <div class="search-input-wrap">
+          <input
+            type="search"
+            id="search-box"
+            name="q"
+            placeholder="Search haram, jhumka, vanki, vaddanam..."
+            value="{{ query | default(request.args.get('q', '')) }}"
+            autocomplete="off"
+            aria-label="Search wedding jewellery"
+            aria-autocomplete="list"
+            aria-controls="suggestions"
+            aria-expanded="false"
+          >
+          {% if selected_category %}
+            <input type="hidden" name="category" id="search-category-context" value="{{ selected_category }}">
+          {% endif %}
+          <button type="submit" class="search-btn">Search</button>
+        </div>
+        <ul id="suggestions" class="suggestions" role="listbox" hidden></ul>
+      </form>
+
+      <span class="mode-badge" title="Active data source configured in .env">
+        {% if storage_mode == 'dynamodb' %}AWS DynamoDB{% else %}Demo Mode: Local JSON{% endif %}
+      </span>
+    </div>
+
+    <nav class="site-nav-bar" aria-label="Parinaya Jewels navigation">
+      <div class="site-nav-inner">
+        <a href="{{ url_for('main.home') }}"
+           class="{{ 'active' if request.endpoint == 'main.home' and not selected_category else '' }}">Home</a>
+
+        {% for c in categories %}
+          <a href="{{ url_for('main.category_view', name=c) }}"
+             class="{{ 'active' if selected_category == c else '' }}">{{ c }}</a>
+        {% endfor %}
+
+        <a href="{{ url_for('main.search') }}"
+           class="{{ 'active' if request.endpoint == 'main.search' and not selected_category else '' }}">Browse &amp; Filter</a>
+
+        <!-- Shopping Cart -->
+        <a href="{{ url_for('main.view_cart') }}"
+           class="{{ 'active' if request.endpoint == 'main.view_cart' else '' }}">
+          🛒 Cart
+          <span class="cart-count">({{ cart_count | default(0) }})</span>
+        </a>
+
+        <a href="{{ url_for('admin.dashboard') }}"
+           class="nav-admin {{ 'active' if request.blueprint == 'admin' else '' }}">Admin</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flashes" role="status" aria-live="polite">
+          {% for category, message in messages %}
+            <p class="flash flash-{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <p>Parinaya Jewels &middot; Traditional South Indian Wedding Jewellery</p>
+    <p class="footer-meta">
+      Storage mode: <strong>{{ storage_mode | upper }}</strong>
+    </p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Environment variables & secrets (NEVER commit .env to GitHub)
+.env
+
+# Python virtual environments & cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

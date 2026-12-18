@@ -1,0 +1,24 @@
+# deploy/jewellery.service - systemd service file for AWS EC2
+#
+# Beginner note:
+# systemd keeps your Flask + Gunicorn app running in the background and
+# automatically restarts it if the server reboots or the app crashes.
+#
+# Default paths assume Ubuntu on EC2 (/home/ubuntu/JewelleryProject).
+# If your EC2 instance uses Amazon Linux, replace "ubuntu" with "ec2-user".
+
+[Unit]
+Description=South Indian Wedding Jewellery Flask App (Gunicorn)
+After=network.target
+
+[Service]
+User=ubuntu
+Group=www-data
+WorkingDirectory=/home/ubuntu/JewelleryProject
+EnvironmentFile=/home/ubuntu/JewelleryProject/.env
+ExecStart=/home/ubuntu/JewelleryProject/venv/bin/gunicorn -c /home/ubuntu/JewelleryProject/deploy/gunicorn.conf.py wsgi:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

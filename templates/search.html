@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Search &amp; Filter | Parinaya Jewels{% endblock %}
+
+{% block content %}
+<section class="filter-panel">
+  <div class="section-head">
+    <h1 class="section-title">Search &amp; Filter Bridal Collection</h1>
+    <span class="item-total">{{ items | length }} result{{ '' if items | length == 1 else 's' }}</span>
+  </div>
+
+  <!-- Combined Keyword + Category + Sort Form -->
+  <form id="catalogue-filter-form" class="filter-form" action="{{ url_for('main.search') }}" method="get">
+    <div class="filter-field filter-field-grow">
+      <label for="filter-q">Keyword</label>
+      <input type="search" id="filter-q" name="q" value="{{ query }}"
+             placeholder="Search by name, style, or stone (e.g. temple, kemp, kasu)...">
+    </div>
+
+    <div class="filter-field">
+      <label for="filter-category">Category</label>
+      <select id="filter-category" name="category" data-auto-submit="true">
+        <option value="">All Categories</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if selected_category == c else '' }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="filter-field">
+      <label for="filter-sort">Sort</label>
+      <select id="filter-sort" name="sort" data-auto-submit="true">
+        <option value="" {{ 'selected' if not sort else '' }}>Default Order</option>
+        <option value="price_asc" {{ 'selected' if sort == 'price_asc' else '' }}>Price: Low to High</option>
+        <option value="price_desc" {{ 'selected' if sort == 'price_desc' else '' }}>Price: High to Low</option>
+      </select>
+    </div>
+
+    <div class="filter-actions">
+      <button type="submit" class="btn-primary">Apply</button>
+      {% if query or selected_category or sort %}
+        <a class="btn-secondary" href="{{ url_for('main.search') }}">Reset</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <!-- Quick Category Filter Pills (preserves current keyword & sort) -->
+  <div class="filter-pills" aria-label="Filter by category">
+    <a class="pill {{ 'active' if not selected_category else '' }}"
+       href="{{ url_for('main.search', q=query, sort=sort) }}">All</a>
+    {% for c in categories %}
+      <a class="pill {{ 'active' if selected_category == c else '' }}"
+         href="{{ url_for('main.search', q=query, category=c, sort=sort) }}">{{ c }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  {% if query or selected_category %}
+    <p class="search-summary">
+      Showing <strong>{{ items | length }}</strong> item{{ '' if items | length == 1 else 's' }}
+      {% if selected_category %} in <strong>{{ selected_category }}</strong>{% endif %}
+      {% if query %} matching &ldquo;<strong>{{ query }}</strong>&rdquo;{% endif %}.
+    </p>
+  {% endif %}
+
+  {% if items %}
+    {% include "partials/product_grid.html" %}
+  {% else %}
+    <div class="empty-note">
+      <p>No jewellery matched your filter. Try keywords like &ldquo;temple&rdquo;, &ldquo;kemp&rdquo;, &ldquo;jhumka&rdquo;, or &ldquo;vanki&rdquo;.</p>
+      <p><a class="reset-link" href="{{ url_for('main.search') }}">Clear filters and show all pieces</a></p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

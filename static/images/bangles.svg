@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="goldB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7dc88"/>
+      <stop offset="50%" stop-color="#c9942a"/>
+      <stop offset="100%" stop-color="#8b5d0e"/>
+    </linearGradient>
+  </defs>
+  <!-- Back bangle -->
+  <circle cx="82" cy="95" r="52" fill="none" stroke="url(#goldB)" stroke-width="14"/>
+  <circle cx="82" cy="95" r="52" fill="none" stroke="#8b1428" stroke-width="3" stroke-dasharray="4 10"/>
+  <!-- Front kada bangle -->
+  <circle cx="118" cy="108" r="52" fill="none" stroke="url(#goldB)" stroke-width="16"/>
+  <circle cx="118" cy="108" r="52" fill="none" stroke="#6b1020" stroke-width="3" stroke-dasharray="5 11"/>
+  <!-- Kemp accent gems -->
+  <circle cx="118" cy="56" r="5" fill="#8b1428" stroke="#f7dc88" stroke-width="1.5"/>
+  <circle cx="170" cy="108" r="5" fill="#216a3f" stroke="#f7dc88" stroke-width="1.5"/>
+  <circle cx="118" cy="160" r="5" fill="#8b1428" stroke="#f7dc88" stroke-width="1.5"/>
+</svg>
